@@ -2,12 +2,13 @@
 
 Fontes reconhecidas pela comunidade de segurança e de desenvolvimento. O script implementa cada
 prática de forma simplificada, pro contexto de quem não programa; não substitui os padrões nem
-certifica conformidade com eles. Quando a pessoa pedir as bases, mostrar esta tabela em linguagem
-simples, item por item, sem inflar.
+certifica conformidade com eles. Quando a pessoa pedir as bases, mostrar esta tabela e a seção
+depois dela em linguagem simples, item por item, sem inflar.
 
 Referências conferidas na fonte oficial em 2026-10-01 (OWASP Top 10:2025, versão final de janeiro de
-2026; OWASP Top 10 for LLM Applications 2025; NIST SP 800-63-4, final de julho de 2025; CIS Controls
-v8.1). Os padrões mudam de numeração e de edição: revisar esta tabela a cada três meses.
+2026; NIST SP 800-63-4, final de julho de 2025; CIS Controls v8.1) e em 2026-12-25 (OWASP Top 10 for
+LLM Applications 2026, que mudou a numeração da edição 2025). Os padrões mudam de numeração e de
+edição: revisar esta tabela a cada três meses.
 
 | Checagem | Prática e fonte |
 | --- | --- |
@@ -25,5 +26,26 @@ v8.1). Os padrões mudam de numeração e de edição: revisar esta tabela a cad
 | 2 Acesso de quem saiu removido | Gestão de contas: NIST SP 800-53, controle AC-2; CIS Controls v8.1, controle 5 |
 | 2 Rotação de chave a cada ~90 dias | Recomendação da documentação do Google Cloud pra chave de conta de serviço; prática geral de rotação de credencial (OWASP Secrets Management) |
 | 2 Disco criptografado | CIS Controls v8.1, salvaguarda 3.6 (criptografia em dispositivo de usuário final); orientação da CISA |
-| 1.10 Modo de permissão do assistente (nunca o que executa sem confirmar; conector de escrita em aprovação manual) | Menor privilégio aplicado ao próprio agente: NIST SP 800-53, controle AC-6; documentação oficial da Anthropic sobre modos de permissão e `permissions.ask`/`deny` do Claude Code; OWASP Top 10 for LLM Applications 2025 (LLM01, injeção de prompt; LLM06, autonomia excessiva) |
+| 1.10 Modo de permissão do assistente (nunca o que executa sem confirmar; conector de escrita em aprovação manual) | Menor privilégio aplicado ao próprio agente: NIST SP 800-53, controle AC-6; documentação oficial da Anthropic sobre modos de permissão e `permissions.ask`/`deny` do Claude Code; OWASP Top 10 for LLM Applications 2026 (LLM01, injeção de prompt; LLM03, agência excessiva); "Agents Rule of Two", da Meta. No modo Auto, a skill fica abaixo da letra do LLM01:2026: ver a seção abaixo da tabela |
 | Três estados, nunca "está tudo OK" | Princípio de auditoria com evidência: NIST SP 800-53A (avaliação por exame, entrevista e teste; sem evidência, não há conformidade) |
+
+## Onde a skill fica abaixo da letra de uma fonte
+
+**Modo Auto no item 1.10.** O [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
+(LLM01, item 8) usa a Regra de Dois como piso: assistente que, ao mesmo tempo, lê conteúdo de fora,
+tem acesso a dado privado e consegue alterar coisas ou se comunicar pra fora precisa de aprovação
+humana a cada ação. É o caso comum de quem usa esta skill: o assistente lê arquivos e sites, tem o
+`.env` e dado de cliente ao alcance, roda comandos e envia pro GitHub. No modo Auto, um filtro
+automático aprova sozinho o que julga rotineiro, então não há aprovação humana a cada ação.
+
+A skill aceita o Auto mesmo assim, apoiada na versão original da regra, o
+["Agents Rule of Two"](https://ai.meta.com/blog/practical-ai-agent-security/) da Meta (31/10/2025):
+essa versão aceita "outro meio confiável de validação" no lugar da pessoa, sem definir qual. A skill
+trata como esse meio o filtro do Auto somado à lista de aprovação manual em todo conector que age
+fora do projeto. A Meta não diz que um filtro desses basta: a escolha é da skill. A premissa da
+skill é que, pra quem não programa, aprovar comando por comando tende a virar clique automático, e aí a aprovação
+deixa de proteger.
+
+O que sobra: uma ação que o filtro não reconheça como perigosa executa sem a pessoa ver. Por isso,
+quando a pessoa está no Auto, o item 1.10 diz que o modo padrão, que pede o ok dela a cada ação, é o
+caminho mais conservador e o que a edição 2026 da OWASP recomenda.

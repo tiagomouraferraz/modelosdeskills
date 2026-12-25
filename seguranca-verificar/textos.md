@@ -280,8 +280,11 @@ ela, considere pausar. Sigo."
 
 ## Item 1.10: o próprio assistente
 
-Modo já com confirmação: "Seu modo já pede confirmação (Auto: no que o filtro julga sensível;
-padrão: em tudo): item correto."
+Modo padrão: "Seu modo já pede confirmação em tudo que altera algo: item correto."
+
+Modo Auto: "Seu modo já pede confirmação no que o filtro julga sensível: item correto. Se quiser o
+mais conservador, o modo padrão pede seu ok a cada ação, como a edição 2026 da OWASP recomenda pra
+assistente com o acesso que eu tenho aqui."
 
 Modo sem confirmação:
 

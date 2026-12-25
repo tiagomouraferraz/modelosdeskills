@@ -38,10 +38,12 @@ resolve é o outro problema: **o que fazer depois que o alerta aparece.**
 ## Em que se baseia
 
 Nenhuma checagem foi inventada. Cada item corresponde a uma prática documentada em fonte
-reconhecida: OWASP (Top 10 e Secrets Management Cheat Sheet), NIST (SP 800-53 e SP 800-63B-4), CIS
-Controls v8.1, orientações oficiais do GitHub, Twelve-Factor App, e o princípio de minimização de
-dados da LGPD e do GDPR. A fonte de cada checagem está em `bases.md`. O script é uma implementação
-simplificada dessas práticas pra quem não programa; não é certificação.
+reconhecida: OWASP (Top 10, Top 10 for LLM Applications e Secrets Management Cheat Sheet), NIST
+(SP 800-53 e SP 800-63B-4), CIS Controls v8.1, orientações oficiais do GitHub, Twelve-Factor App, a
+Regra de Dois da Meta pra agentes de IA e o princípio de minimização de dados da LGPD e do GDPR. A
+fonte de cada checagem está em `bases.md`, que também diz onde a skill fica abaixo da letra de uma
+fonte e por quê (hoje, só no modo Auto do assistente). O script é uma implementação simplificada
+dessas práticas pra quem não programa; não é certificação.
 
 ## Arquivos
 
@@ -59,9 +61,14 @@ publicado e credenciais no `.env` e no painel da hospedagem.
 
 Testada em Windows 11 com Claude Code, num projeto com erros colocados de propósito, e em macOS
 (bash 3.2, grep BSD) num projeto de terceiro com 458 arquivos — cujo retorno virou a correção de
-precisão da v0.3.3. A v0.3.4 (outubro de 2026) atualizou as referências pras edições vigentes (OWASP Top 10:2025, OWASP
-Top 10 for LLM 2025, NIST SP 800-63-4, CIS Controls v8.1), sem mudar as checagens. Linux ainda não foi testado. Precisa de `bash` (no Windows, vem junto com o
-Git for Windows).
+precisão da v0.3.3. Linux ainda não foi testado. Precisa de `bash` (no Windows, vem junto com o Git
+for Windows).
+
+A v0.3.4 (outubro de 2026) atualizou as referências pras edições vigentes (OWASP Top 10:2025, OWASP
+Top 10 for LLM 2025, NIST SP 800-63-4, CIS Controls v8.1), sem mudar as checagens. A v0.3.5
+(dezembro de 2026) passou pra edição 2026 do OWASP Top 10 for LLM Applications. A checagem do modo
+de permissão continua a mesma; no modo Auto, ela agora diz que o modo padrão é o caminho mais
+conservador.
 
 Passou por rodadas de teste com pessoas usando de verdade e por sete rodadas de validação com
 cenários fictícios e crítica independente, com mais de 40 correções aplicadas. Fora do Claude
